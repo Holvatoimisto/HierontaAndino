@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@300;400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,41 +5,37 @@
 @layer base {
   :root {
     --background: 0 0% 98%;
-    --foreground: 220 18% 30%;
-    --card: 0 0% 100%;
-    --card-foreground: 220 18% 30%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 18% 30%;
-    --primary: 222 37% 25%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 98%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 355 83% 41%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 20% 96%;
-    --secondary-foreground: 222 37% 25%;
-    --muted: 220 20% 96%;
-    --muted-foreground: 220 18% 40%;
-    --accent: 8 80% 60%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 24%;
+    --muted-foreground: 0 0% 53%;
+    --accent: 355 83% 41%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 15% 90%;
-    --input: 220 15% 90%;
-    --ring: 222 37% 25%;
-    --radius: 0.625rem;
+    --border: 0 0% 24%;
+    --input: 0 0% 24%;
+    --ring: 355 83% 41%;
+    --radius: 0.5rem;
 
-    /* Brand colors */
-    --primary-blue: #1a1a1a;
-    --primary-dark: #111111;
-    --primary-cta: #c1121f;
-    --primary-cta-hover: #a00e18;
-    --primary-cta-light: #fdf0ee;
-    --light-blue: #f5f0ee;
-    --text-body: #3d3d3d;
-    --text-muted: #888888;
-    --bg-main: #FAFAFA;
-    --white: #FFFFFF;
-  }
-
-  * {
-    @apply border-border;
+    /* Andino brand palette mapped into the template design system */
+    --color-kingly: #FAFAFA;        /* main light background (Andino --bg-main) */
+    --color-cream: #F5F0EE;         /* warm light section (Andino --light-blue) */
+    --color-sand: #EBE2DE;          /* deeper warm neutral derived from cream */
+    --color-charcoal: #1A1A1A;      /* dark sections / nav / footer (Andino --primary-blue) */
+    --color-iron: #3D3D3D;          /* dark cards, muted text (Andino --text-body) */
+    --color-white: #FFFFFF;
+    --color-accent: #C1121F;        /* Andino --primary-cta */
+    --color-accent-hover: #A00E18;  /* Andino --primary-cta-hover */
+    --color-accent-light: #FDF0EE;  /* Andino --primary-cta-light */
+    --color-muted: #888888;         /* Andino --text-muted */
   }
 
   html {
@@ -49,56 +43,103 @@
   }
 
   body {
-    font-family: 'DM Sans', system-ui, sans-serif;
-    font-weight: 400;
-    color: var(--text-body);
-    background-color: var(--bg-main);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--color-charcoal);
+    background-color: var(--color-kingly);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Headlines: Playfair Display Light */
-  h1 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 300;
-  }
-
-  h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 300;
-  }
-
-  /* Sub-headlines: DM Sans SemiBold */
-  h3, h4, h5, h6 {
-    font-family: 'DM Sans', system-ui, sans-serif;
-    font-weight: 600;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
   }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: 'Playfair Display', Georgia, serif;
+  .font-cormorant {
+    font-family: 'Playfair Display', serif;
   }
 
-  .font-body {
-    font-family: 'DM Sans', system-ui, sans-serif;
+  .font-inter {
+    font-family: 'DM Sans', sans-serif;
   }
 
-  .text-brand-blue { color: var(--primary-blue); }
-  .text-brand-dark { color: var(--primary-dark); }
-  .text-brand-cta { color: var(--primary-cta); }
-  .text-body-brand { color: var(--text-body); }
-  .text-muted-brand { color: var(--text-muted); }
+  .text-charcoal {
+    color: var(--color-charcoal);
+  }
 
-  .bg-brand-blue { background-color: var(--primary-blue); }
-  .bg-brand-dark { background-color: var(--primary-dark); }
-  .bg-brand-cta { background-color: var(--primary-cta); }
-  .bg-brand-light { background-color: var(--light-blue); }
-  .bg-brand-main { background-color: var(--bg-main); }
-  .bg-brand-cta-light { background-color: var(--primary-cta-light); }
+  .text-kingly {
+    color: var(--color-kingly);
+  }
 
-  .border-brand-cta { border-color: var(--primary-cta); }
-  .border-brand-blue { border-color: var(--primary-blue); }
+  .text-iron {
+    color: var(--color-iron);
+  }
 
-  .hover\:bg-brand-cta-hover:hover { background-color: var(--primary-cta-hover); }
+  .text-accent {
+    color: var(--color-accent);
+  }
+
+  .text-muted-brand {
+    color: var(--color-muted);
+  }
+
+  .bg-charcoal {
+    background-color: var(--color-charcoal);
+  }
+
+  .bg-kingly {
+    background-color: var(--color-kingly);
+  }
+
+  .bg-cream {
+    background-color: var(--color-cream);
+  }
+
+  .bg-sand {
+    background-color: var(--color-sand);
+  }
+
+  .bg-iron {
+    background-color: var(--color-iron);
+  }
+
+  .bg-accent {
+    background-color: var(--color-accent);
+  }
+
+  .bg-accent-light {
+    background-color: var(--color-accent-light);
+  }
+
+  .border-charcoal {
+    border-color: var(--color-charcoal);
+  }
+
+  .border-iron {
+    border-color: var(--color-iron);
+  }
+
+  .border-accent {
+    border-color: var(--color-accent);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
