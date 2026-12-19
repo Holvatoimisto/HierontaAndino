@@ -102,6 +102,17 @@ export function Layout() {
                     </motion.div>
                   )}
                 </div>
+              ) : item.external ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative font-inter text-[13px] font-semibold tracking-[0.02em] transition-colors duration-300 text-[#FAFAFA]/85 hover:text-white"
+                >
+                  {item.label}
+                  <span className="absolute -bottom-1 left-0 h-[2px] bg-[#E95D49] transition-all duration-300 w-0 group-hover:w-full" />
+                </a>
               ) : (
                 <Link
                   key={item.label}
@@ -190,6 +201,17 @@ export function Layout() {
                       </div>
                     )}
                   </div>
+                ) : item.external ? (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="block font-inter text-[14px] font-semibold tracking-wide py-3 border-b border-white/[0.06] text-[#FAFAFA]/85"
+                  >
+                    {item.label}
+                  </a>
                 ) : (
                   <Link
                     key={item.label}

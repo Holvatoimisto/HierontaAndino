@@ -9,6 +9,7 @@
 export interface NavItem {
   label: string;
   href: string;
+  external?: boolean;
 }
 
 export interface FooterLink {
@@ -59,6 +60,7 @@ export const business = {
   mapsUrl: 'https://maps.google.com/?q=Onnelantie+1,+87100+Kajaani',
   googleReviewsUrl: 'https://www.google.com/maps/search/Hieronta+ja+Kehonhuolto+Andino+Kajaani',
   bookingUrl: 'https://vello.fi/hierontajakehonhuoltoandino/',
+  shopifyUrl: 'https://kehonhuoltoandino.myshopify.com',
   openingHours: [
     { days: 'Maanantai–perjantai', hours: '10:00 – 18:00' },
     { days: 'Kesäaikaan lauantaisin', hours: '11:00 – 14:00' },
@@ -80,6 +82,7 @@ export const navItems: NavItem[] = [
   { label: 'UKK', href: '/usein-kysyttya' },
   { label: 'Meistä', href: '/meista' },
   { label: 'Yrityksille', href: '/yrityksille' },
+  { label: 'Verkkokauppa', href: business.shopifyUrl, external: true },
   { label: 'Yhteystiedot', href: '/yhteystiedot' },
 ];
 

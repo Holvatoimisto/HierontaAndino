@@ -671,6 +671,15 @@ export function Home() {
                   Soita {business.phoneDisplay}
                 </a>
                 <a
+                  href={business.shopifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-inter text-[14px] font-medium tracking-wide text-white border border-white/25 hover:bg-white/[0.08] transition-all duration-300"
+                >
+                  Siirry verkkokauppaan
+                  <ArrowRight size={14} strokeWidth={1.5} />
+                </a>
+                <a
                   href={`mailto:${business.email}`}
                   className="inline-flex items-center gap-2 font-inter text-[13px] text-white/60 hover:text-white transition-colors duration-300"
                 >
