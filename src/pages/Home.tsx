@@ -15,6 +15,7 @@ import { ScrollReveal } from '@/components/ScrollReveal';
 import { SectionHeading } from '@/components/SectionHeading';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { MapEmbed } from '@/components/MapEmbed';
+import { HolidayNotice } from '@/components/HolidayNotice';
 import { SymptomQuiz } from '@/components/SymptomQuiz';
 import { SymptomIcon } from '@/components/SymptomIcon';
 import { business, home, services, ukk } from '@/data/andino';
@@ -29,7 +30,7 @@ const jsonLd = {
   description:
     'Koulutettua hierontaa Kajaanissa. Klassinen hieronta, urheiluhieronta, purentalihashieronta ja intialainen päähieronta. 5+ vuoden kokemus. Varaa aika!',
   telephone: '+358505509799',
-  email: 'hierontaandino@gmail.com',
+  email: business.email,
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Onnelantie 1',
@@ -85,7 +86,7 @@ export function Home() {
 
   const heroStats = [
     { value: '5+', label: 'vuotta kokemusta' },
-    { value: '4.9/5', label: '160+ arvostelua' },
+    { value: '4.9/5', label: 'Google-arvosteluissa · 200+ arvostelua' },
     { value: '1000+', label: 'hoidettua asiakasta' },
   ];
 
@@ -203,6 +204,10 @@ export function Home() {
           </motion.div>
         </div>
       </section>
+
+      <div className="bg-cream px-6 md:px-12 py-4 border-b border-charcoal/[0.06]">
+        <HolidayNotice className="max-w-[920px] mx-auto text-center" />
+      </div>
 
       {/* ═══ FIRST VISIT — light process strip ═══ */}
       <section className="bg-white border-b border-charcoal/[0.06]">
@@ -666,10 +671,10 @@ export function Home() {
                   Soita {business.phoneDisplay}
                 </a>
                 <a
-                  href={`mailto:${business.emailFooter}`}
+                  href={`mailto:${business.email}`}
                   className="inline-flex items-center gap-2 font-inter text-[13px] text-white/60 hover:text-white transition-colors duration-300"
                 >
-                  {business.emailFooter}
+                  {business.email}
                 </a>
               </div>
             </ScrollReveal>

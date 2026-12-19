@@ -5,7 +5,7 @@ import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { CTASection } from '@/components/CTASection';
-import { business, hinnasto } from '@/data/andino';
+import { business, hinnasto, services } from '@/data/andino';
 
 const iconMap = { Shield, Zap, HeartPulse } as const;
 
@@ -16,7 +16,7 @@ export function Hinnasto() {
         <title>Hinnasto | Hieronta ja Kehonhuolto Andino</title>
         <meta
           name="description"
-          content="Hierojan hinnasto Kajaanissa. Klassinen hieronta 30–90 min, 35–85 €. Päähieronta 30 min, 35 €. Selkeät hinnat — ei piilomaksuja."
+          content="Hierojan hinnasto Kajaanissa. Klassinen hieronta 30–90 min, 35–85 €. Urheiluhieronta 45–90 min, 50–85 €. Purentalihashieronta 45–60 min, 50–65 €. Päähieronta 30 min, 35 €. Selkeät hinnat — ei piilomaksuja."
         />
       </Helmet>
 
@@ -67,7 +67,31 @@ export function Hinnasto() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.1}>
+          {services
+            .filter((service) => service.slug === 'urheiluhieronta' || service.slug === 'purentilihashieronta')
+            .map((service, i) => (
+              <ScrollReveal key={service.slug} delay={(i + 1) * 0.1}>
+                <div className="bg-white rounded-[12px] border border-charcoal/[0.06] shadow-[0_12px_48px_rgba(26,26,26,0.08)] p-8 md:p-12 mb-8 text-center">
+                  <div className="w-14 h-14 rounded-full bg-cream flex items-center justify-center mx-auto mb-6">
+                    <Clock size={24} strokeWidth={1.5} className="text-charcoal" />
+                  </div>
+                  <h2 className="font-cormorant text-[26px] md:text-[30px] text-charcoal mb-2">{service.title}</h2>
+                  <p className="font-inter text-[13px] text-muted-brand mb-6">{service.sessionInfo.duration}</p>
+                  <p className="font-cormorant text-[46px] md:text-[54px] leading-none text-charcoal mb-8">{service.sessionInfo.price}</p>
+                  <p className="font-inter text-[14px] text-iron leading-[1.7] mb-8">{service.subtitle}</p>
+                  <a
+                    href={business.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-full gap-2 py-4 rounded-full font-inter text-[14px] font-bold tracking-[0.08em] bg-accent text-white hover:bg-[#A00E18] transition-colors"
+                  >
+                    {hinnasto.mainCard.cta} <ArrowRight size={14} strokeWidth={1.5} />
+                  </a>
+                </div>
+              </ScrollReveal>
+            ))}
+
+          <ScrollReveal delay={0.3}>
             <div className="bg-charcoal rounded-[12px] p-8 md:p-12 text-center text-white">
               <div className="w-14 h-14 rounded-full bg-white/[0.06] flex items-center justify-center mx-auto mb-6">
                 <HeartPulse size={24} strokeWidth={1.5} className="text-accent" />
@@ -134,7 +158,25 @@ export function Hinnasto() {
         <div className="max-w-[640px] mx-auto">
           <SectionHeading title={hinnasto.faqTitle} className="mb-10" />
           <ScrollReveal delay={0.1}>
-            <FaqAccordion items={hinnasto.faq.map((f) => ({ question: f.q, answer: f.a }))} />
+            <FaqAccordion
+              items={hinnasto.faq.map((f) => ({
+                question: f.q,
+                answer: f.q === 'Onko lahjakortteja saatavilla?' ? (
+                  <>
+                    Kyllä. Lahjakortteja voi ostaa{' '}
+                    <a
+                      href={business.bookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent underline underline-offset-4 hover:text-[#A00E18] transition-colors"
+                    >
+                      Vellon kautta
+                    </a>
+                    .
+                  </>
+                ) : f.a,
+              }))}
+            />
           </ScrollReveal>
         </div>
       </section>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, ChevronDown, Phone, Mail, MapPin } from 'lucide-react';
+import { HolidayNotice } from '@/components/HolidayNotice';
 import { business, navItems, serviceNavItems, footerColumns } from '@/data/andino';
 
 export function Layout() {
@@ -253,8 +254,8 @@ export function Layout() {
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${business.emailFooter}`} className="font-inter text-[14px] text-white/55 hover:text-white transition-colors flex items-center gap-2 no-underline">
-                    <Mail size={14} className="shrink-0" /> {business.emailFooter}
+                  <a href={`mailto:${business.email}`} className="font-inter text-[14px] text-white/55 hover:text-white transition-colors flex items-center gap-2 no-underline">
+                    <Mail size={14} className="shrink-0" /> {business.email}
                   </a>
                 </li>
               </ul>
@@ -296,11 +297,12 @@ export function Layout() {
                   </li>
                 ))}
               </ul>
+              <HolidayNotice variant="dark" className="mt-4" />
             </div>
           </div>
 
           <div className="border-t border-white/[0.06] pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-            <p className="font-inter text-[12px] text-white/40">© 2025 {business.legalName}. Kaikki oikeudet pidätetään.</p>
+            <p className="font-inter text-[12px] text-white/40">© 2026 {business.legalName}. Kaikki oikeudet pidätetään.</p>
             <p className="font-inter text-[12px] text-white/35">Maksutavat: {business.paymentMethods.join(', ')}</p>
             <p className="font-inter text-[12px] text-white/35">
               Verkkosivut toteuttanut:{' '}

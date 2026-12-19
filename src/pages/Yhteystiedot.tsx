@@ -5,6 +5,7 @@ import { PageHero } from '@/components/PageHero';
 import { SectionHeading } from '@/components/SectionHeading';
 import { CTASection } from '@/components/CTASection';
 import { MapEmbed } from '@/components/MapEmbed';
+import { HolidayNotice } from '@/components/HolidayNotice';
 import { yhteystiedot } from '@/data/andino';
 
 const iconMap = { MapPin, Phone, Mail, Train, Car, Accessibility } as const;
@@ -84,6 +85,7 @@ export function Yhteystiedot() {
                   </div>
                 ))}
               </div>
+              <HolidayNotice className="mt-4" />
             </ScrollReveal>
           </div>
 

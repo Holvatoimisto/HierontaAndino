@@ -54,8 +54,7 @@ export const business = {
   // Approved fix: displayed number is 050 550 9799, so all tel: links use it
   // (the reference repo's Layout.tsx had a stale tel: destination).
   phoneHref: 'tel:0505509799',
-  emailFooter: 'hierontaandino@gmail.com',
-  emailContact: 'andy@hierontaandino.fi',
+  email: 'kehonhuolto.andino@gmail.com',
   address: 'Onnelantie 1, 87100 Kajaani',
   mapsUrl: 'https://maps.google.com/?q=Onnelantie+1,+87100+Kajaani',
   googleReviewsUrl: 'https://www.google.com/maps/search/Hieronta+ja+Kehonhuolto+Andino+Kajaani',
@@ -64,9 +63,14 @@ export const business = {
     { days: 'Maanantai–perjantai', hours: '10:00 – 18:00' },
     { days: 'Kesäaikaan lauantaisin', hours: '11:00 – 14:00' },
   ],
-  paymentMethods: ['Visa', 'Mastercard', 'Smartum', 'ePassi'],
-  googleRating: '4.9 / 5',
-  reviewCount: 42,
+  paymentMethods: ['Käteinen', 'Visa', 'Mastercard', 'Smartum', 'ePassi'],
+  googleRating: '4.9/5',
+  reviewCount: '200+',
+};
+
+export const holidayNotice = {
+  text: 'Joululoma: suljettu 24.–26.12.2026 ja 28.12.2026–4.1.2027. Avaamme jälleen 5.1.2027.',
+  hideFrom: { year: 2027, month: 0, day: 5 },
 };
 
 export const navItems: NavItem[] = [
@@ -122,7 +126,7 @@ export const home = {
     sub: 'Klassista ja urheiluhierontaa yli 5 vuoden kokemuksella. Autan selkä-, niska- ja lihaskipuihin — yksilöllisesti ja ammattitaidolla.',
     ctaPrimary: 'Varaa aika',
     ctaSecondary: '050 550 9799',
-    trust: '4.9 / 5 Google-arvostelut (42)',
+    trust: '4.9/5 Google-arvosteluissa · 200+ arvostelua',
     card: {
       value: '5+',
       label: 'Vuotta kokemusta',
@@ -188,7 +192,7 @@ export const home = {
     label: 'ASIAKASKOKEMUKSET',
     titlePrefix: 'Mitä asiakkaat ',
     titleEm: 'sanovat',
-    ratingGoogle: '4.9 / 5 — 42 Google-arvostelua',
+    ratingGoogle: '4.9/5 Google-arvosteluissa · 200+ arvostelua',
     ratingVello: '119 Vello-arvostelua',
     items: [
       {
@@ -234,7 +238,7 @@ export const home = {
     text: 'Älä jää kipujen kanssa yksin. Varaa aika tänään ja koe eron, jonka ammattitaitoinen hieronta voi tehdä.',
     ctaPrimary: 'Varaa aika verkossa',
     ctaPhone: 'Soita 050 550 9799',
-    email: 'hierontaandino@gmail.com',
+    email: business.email,
     addressCard: {
       name: 'Hieronta ja Kehonhuolto Andino',
       address: 'Onnelantie 1, 87100 Kajaani',
@@ -501,7 +505,7 @@ export const hinnasto = {
       a: 'Maksat vastaanotolla sovelluksella tai kortilla. Huomioithan 2 € palvelumaksun.',
     },
     { q: 'Voinko perua ajan?', a: 'Kyllä, ilmainen peruutus viimeistään 24 tuntia ennen varattua aikaa.' },
-    { q: 'Onko lahjakortteja saatavilla?', a: 'Kyllä! Ota yhteyttä puhelimitse tai sähköpostitse.' },
+    { q: 'Onko lahjakortteja saatavilla?', a: 'Kyllä. Lahjakortteja voi ostaa Vellon kautta.' },
   ],
   cta: {
     title: 'Varaa aikasi tänään',
@@ -779,7 +783,7 @@ export const yhteystiedot = {
   contactCards: [
     { icon: 'MapPin', label: 'Osoite', value: 'Onnelantie 1, 87100 Kajaani', href: 'https://maps.google.com/?q=Onnelantie+1,+87100+Kajaani', external: true },
     { icon: 'Phone', label: 'Puhelin', value: '050 550 9799', href: 'tel:0505509799', external: false },
-    { icon: 'Mail', label: 'Sähköposti', value: 'andy@hierontaandino.fi', href: 'mailto:andy@hierontaandino.fi', external: false },
+    { icon: 'Mail', label: 'Sähköposti', value: business.email, href: `mailto:${business.email}`, external: false },
   ],
   hoursTitle: 'Aukioloajat',
   hours: [
@@ -832,7 +836,7 @@ export const yrityksille = {
     titleEm: 'yrityksille',
     sub: 'Tarjoan yrityksille joustavia hieronta- ja kehonhuoltopalveluita joko työpaikalla tai vastaanotollani. Palvelu räätälöidään yrityksen koon, henkilöstön tarpeiden ja aikataulujen mukaan.',
     cta: 'Pyydä tarjous',
-    ctaHref: 'mailto:andy@hierontaandino.fi?subject=Työhyvinvointipalvelut - tarjouspyyntö',
+    ctaHref: `mailto:${business.email}?subject=Työhyvinvointipalvelut - tarjouspyyntö`,
   },
   howItWorksSection: {
     label: 'TOTEUTUS',
