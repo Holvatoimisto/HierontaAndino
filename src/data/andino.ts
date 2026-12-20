@@ -71,7 +71,7 @@ export const business = {
 };
 
 export const holidayNotice = {
-  text: 'Joululoma: suljettu 24.–26.12.2026 ja 28.12.2026–4.1.2027. Avaamme jälleen 5.1.2027.',
+  text: 'Joulun aukiolo: suljettu 24.–26.12.2026, avoinna normaalisti ma–ke 28.–30.12. klo 10–18, suljettu 31.12.2026–4.1.2027. Avaamme jälleen 5.1.2027.',
   hideFrom: { year: 2027, month: 0, day: 5 },
 };
 
